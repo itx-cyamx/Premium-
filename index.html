@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TaskPilot Digital | Animated Product Showcase</title>
+<style>
+:root{--ink:#17120f;--cream:#fff4df}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Arial,Helvetica,sans-serif;background:#100e13;color:white}
+body{display:grid;place-items:center;padding:22px}
+.wrap{width:min(100%,980px)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 14px}
+.brand{font-size:12px;letter-spacing:.22em;font-weight:800;color:#d7c6ff}
+.tag{font-size:11px;color:#bcb4c8;letter-spacing:.12em}
+.stage{position:relative;overflow:hidden;aspect-ratio:16/9;border-radius:22px;background:#f9e5c7;isolation:isolate;box-shadow:0 25px 80px #0009}
+.bg{position:absolute;inset:0;z-index:-2;background:radial-gradient(circle at 50% 45%,#fff8e9 0 12%,transparent 50%),linear-gradient(120deg,#f7d4a5,#fff1d9 48%,#edc5a4);transition:background 1s ease}
+.glow{position:absolute;width:48%;aspect-ratio:1;border-radius:50%;left:26%;top:10%;background:#f8b9a0;filter:blur(55px);opacity:.55;transition:background 1s}
+.kicker{position:absolute;top:9%;left:5%;font-size:clamp(9px,1.3vw,13px);letter-spacing:.32em;font-weight:800;color:#75442f}
+.headline{position:absolute;left:4%;right:4%;top:18%;display:flex;justify-content:space-between;align-items:center;gap:8px;color:#39251d;font-size:clamp(24px,6vw,76px);font-weight:950;letter-spacing:-.065em;line-height:.9;text-transform:uppercase}
+.headline span{max-width:39%;overflow-wrap:anywhere}
+.headline .right{text-align:right}
+.headline .grad{background:linear-gradient(100deg,#f05c8d,#ff9d40,#8b4bd8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.product{position:absolute;left:50%;top:26%;transform:translateX(-50%);width:clamp(105px,23vw,230px);height:clamp(170px,39vw,370px);display:flex;align-items:center;justify-content:center;transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .6s}
+.cup{position:relative;width:68%;height:72%;border-radius:12% 12% 25% 25% / 8% 8% 18% 18%;background:linear-gradient(90deg,#fff 0%,#f6e8d9 22%,#fffaf0 55%,#d7c3ae 100%);box-shadow:inset -12px 0 18px #7a4c2c25,0 22px 28px #75442f38;transform:perspective(500px) rotateY(-8deg)}
+.lid{position:absolute;top:-5%;left:-5%;width:110%;height:12%;border-radius:50%;background:linear-gradient(#fff,#d8c8b9);border:3px solid #eee0d2}
+.drink{position:absolute;top:3%;left:5%;width:90%;height:42%;border-radius:50% 50% 10% 10%;background:var(--drink,#f7a1a9);box-shadow:inset 0 7px 10px #fff8}
+.logo{position:absolute;top:45%;left:0;width:100%;text-align:center;font-size:clamp(10px,2vw,19px);font-weight:900;letter-spacing:.08em;color:#4d3024}
+.leaf{position:absolute;top:54%;left:42%;font-size:clamp(17px,3vw,28px);color:#5e9861}
+.straw{position:absolute;right:20%;top:-18%;height:36%;width:5%;background:linear-gradient(90deg,#fff,#f3a4b5);transform:rotate(10deg);border-radius:5px}
+.shadow{position:absolute;bottom:11%;left:32%;width:36%;height:5%;border-radius:50%;background:#71452d33;filter:blur(12px)}
+.copy{position:absolute;bottom:7%;left:5%;right:5%;text-align:center;color:#573c2e}
+.copy strong{display:block;font-family:Georgia,serif;font-size:clamp(18px,3vw,32px);font-weight:700}
+.copy small{display:block;margin-top:7px;font-size:clamp(8px,1.1vw,12px);letter-spacing:.25em;font-weight:800}
+.badge{position:absolute;right:5%;top:8%;border:1px solid #8a604c66;color:#75442f;border-radius:30px;padding:8px 12px;font-size:10px;letter-spacing:.16em;font-weight:800}
+.progress{height:4px;background:#ffffff22;border-radius:8px;overflow:hidden;margin-top:14px}
+.bar{height:100%;width:0;background:linear-gradient(90deg,#9d73ff,#ff9a61);animation:load 4.2s linear infinite}
+.controls{display:flex;justify-content:space-between;align-items:center;margin-top:13px;color:#c9c2d0;font-size:12px}
+button{background:#25202d;color:white;border:1px solid #5c4b70;border-radius:30px;padding:10px 16px;font-weight:700}
+button:active{transform:scale(.97)}
+.note{font-size:11px;color:#92899d;margin-top:12px;line-height:1.5}
+@keyframes load{from{width:0}to{width:100%}}
+@keyframes float{0%,100%{transform:translateX(-50%) translateY(0) rotate(-1deg)}50%{transform:translateX(-50%) translateY(-9px) rotate(1deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.stage.change .product{animation:float 2.8s ease-in-out infinite}
+.stage.change .headline span{animation:rise .7s both}
+@media(max-width:520px){body{padding:12px}.stage{border-radius:14px}.kicker{top:7%}.headline{top:21%}.product{top:29%;height:42vw}.copy{bottom:6%}.badge{font-size:8px;padding:6px 8px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="top"><div class="brand">TASKPILOT DIGITAL</div><div class="tag">PREMIUM MOTION CONCEPT</div></div>
+  <section class="stage change" id="stage" aria-label="Animated drink product showcase">
+    <div class="bg" id="bg"></div><div class="glow" id="glow"></div>
+    <div class="kicker">A LITTLE JOY IN EVERY SIP</div>
+    <div class="badge">NEW FLAVOUR</div>
+    <div class="headline"><span id="left" class="grad">STRAW</span><span id="right" class="right">BERRY</span></div>
+    <div class="product" id="product">
+      <div class="shadow"></div>
+      <div class="cup"><div class="lid"></div><div class="drink" id="drink"></div><div class="straw"></div><div class="logo">VELVET<br>BREW</div><div class="leaf">✦</div></div>
+    </div>
+    <div class="copy"><strong id="title">Strawberry Cloud</strong><small id="subtitle">BLENDED FRESH • MADE FOR YOU</small></div>
+  </section>
+  <div class="progress"><div class="bar" id="bar"></div></div>
+  <div class="controls"><span id="count">01 / 03 · AUTO PLAY</span><div><button id="prev">←</button> <button id="play">Pause</button> <button id="next">→</button></div></div>
+  <p class="note">Concept advertisement created for demonstration. Product names and brand are fictional. Use the controls to preview each animated flavour.</p>
+</main>
+<script>
+const slides=[
+ {a:"STRAW",b:"BERRY",title:"Strawberry Cloud",sub:"SWEET • CREAMY • REFRESHING",drink:"#f5a0b1",bg:"linear-gradient(120deg,#f9d2c8,#fff1df 52%,#f4c2a5)",glow:"#ff9fba"},
+ {a:"CHOCO",b:"LATE",title:"Double Chocolate",sub:"RICH COCOA • SILKY FINISH",drink:"#75452f",bg:"linear-gradient(120deg,#d9b49b,#fff0d8 52%,#b87c59)",glow:"#c27c54"},
+ {a:"PISTA",b:"CHIO",title:"Pistachio Dream",sub:"NUTTY • SMOOTH • DELICIOUS",drink:"#b6c77a",bg:"linear-gradient(120deg,#dce8b8,#fff5dc 52%,#c3d6a0)",glow:"#b6d28a"}
+];
+let index=0,playing=true,timer;
+const $=id=>document.getElementById(id);
+function show(n){
+ index=(n+slides.length)%slides.length;const s=slides[index];
+ $("stage").classList.remove("change");void $("stage").offsetWidth;$("stage").classList.add("change");
+ $("left").textContent=s.a;$("right").textContent=s.b;$("title").textContent=s.title;$("subtitle").textContent=s.sub;
+ $("drink").style.setProperty("--drink",s.drink);$("drink").style.background=`linear-gradient(90deg,${s.drink},#fff8 48%,${s.drink})`;
+ $("bg").style.background=s.bg;$("glow").style.background=s.glow;$("count").textContent=`0${index+1} / 03 · ${playing?"AUTO PLAY":"PAUSED"}`;
+ $("bar").style.animation="none";void $("bar").offsetWidth;if(playing)$("bar").style.animation="load 4.2s linear infinite";
+}
+function start(){clearInterval(timer);if(playing)timer=setInterval(()=>show(index+1),4200)}
+$("next").onclick=()=>{show(index+1);start()};$("prev").onclick=()=>{show(index-1);start()};
+$("play").onclick=()=>{playing=!playing;$("play").textContent=playing?"Pause":"Play";show(index);start()};
+show(0);start();
+</script>
+</body>
+</html>
